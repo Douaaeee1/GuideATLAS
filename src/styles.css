@@ -1,0 +1,434 @@
+/* 
+ * styles.css — ATLAS© Assistant Premium Design System
+ * Expert Vanilla CSS Implementation
+ */
+
+:root {
+    --atlas-red: #CC3524;
+    --atlas-red-dark: #AB2328;
+    --atlas-red-light: #E87C80;
+    --atlas-red-soft: rgba(204, 53, 36, 0.05);
+    --atlas-red-border: rgba(204, 53, 36, 0.15);
+    
+    --bg-white: #FFFFFF;
+    --bg-offwhite: #F9F9F9;
+    --text-main: #111111;
+    --text-muted: #8A8A8A;
+    --text-sidebar: #FFFFFF;
+    
+    --border-light: #EAEAEA;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-red: 0 4px 16px rgba(171,35,40,0.18);
+    
+    --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+    --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+html, body, [class*="css"], .stApp {
+    font-family: var(--font-inter) !important;
+    background-color: var(--bg-white) !important;
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    overflow-x: hidden !important;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stAppViewBlockContainer"] {
+    overflow-x: hidden !important;
+}
+
+/* Custom Scrollbar for a premium look */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.2);
+}
+
+/* Hide Streamlit chrome */
+#MainMenu, footer { visibility: hidden; }
+header { background: transparent !important; }
+
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 6rem !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────── */
+section[data-testid="stSidebar"] {
+    background: var(--atlas-red) !important;
+    border-right: none !important;
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 1.5rem;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--text-sidebar) !important;
+}
+
+/* Red-on-red branding strip */
+section[data-testid="stSidebar"]::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.sidebar-section-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45) !important;
+    margin: 1.5rem 0 0.5rem 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85) !important;
+    transition: all var(--transition-fast);
+    margin-bottom: 4px;
+    text-decoration: none;
+}
+
+.sidebar-nav-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(3px);
+    color: #FFFFFF !important;
+}
+
+.sidebar-nav-item.active {
+    background: rgba(255,255,255,0.18);
+    color: #FFFFFF !important;
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 #FFFFFF;
+}
+
+.sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.sidebar-status-dot {
+    width: 8px; height: 8px;
+    background: #4ADE80;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+    animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+/* Sidebar Custom Switch (Language Toggle Emulation) */
+.custom-toggle-container {
+    display: flex;
+    background: rgba(0,0,0,0.1);
+    border-radius: 20px;
+    padding: 3px;
+    margin-top: 0.5rem;
+}
+.custom-toggle-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6) !important;
+    border-radius: 17px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.custom-toggle-btn.active {
+    background: #FFFFFF;
+    color: var(--atlas-red) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Sidebar buttons and ghost overrides */
+section[data-testid="stSidebar"] div.stButton > button {
+    background: rgba(255,255,255,0.1) !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    transition: all var(--transition-fast) !important;
+}
+section[data-testid="stSidebar"] div.stButton > button:hover {
+    background: rgba(255,255,255,0.2) !important;
+    transform: translateY(-1px);
+}
+
+/* Specific transparency for language toggle overlays */
+section[data-testid="stSidebar"] div.stButton:has(button[aria-label=" "]) button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    height: 32px !important;
+    margin: 0 !important;
+    color: transparent !important;
+}
+
+/* Hide redundant Streamlit radio buttons in sidebar */
+section[data-testid="stSidebar"] div.stRadio {
+    display: none !important;
+}
+
+/* Sidebar Footer Styling */
+.sidebar-footer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-footer-company {
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.sidebar-footer-detail {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.sidebar-footer-detail a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity var(--transition-fast);
+}
+.sidebar-footer-detail a:hover {
+    opacity: 0.8;
+}
+
+/* ── MAIN AREA ──────────────────────────────────────────────── */
+.atlas-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--atlas-red);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(204, 53, 36, 0.1));
+}
+
+.atlas-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 8px;
+    letter-spacing: -0.01em;
+}
+
+.creative-segment {
+    height: 4px;
+    width: 65px;
+    margin-top: 14px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--atlas-red-dark) 0%, var(--atlas-red-light) 100%);
+    box-shadow: 0 2px 6px rgba(171, 35, 40, 0.25);
+    transition: width var(--transition-smooth);
+}
+.creative-segment:hover {
+    width: 100px;
+}
+
+.atlas-divider {
+    border: none;
+    height: 1.5px;
+    background: linear-gradient(90deg, 
+        rgba(204, 53, 36, 0.02) 0%, 
+        rgba(204, 53, 36, 0.7) 50%, 
+        rgba(204, 53, 36, 0.02) 100%
+    );
+    margin: 2.5rem -50vw 3.5rem -50vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    width: 100vw;
+    pointer-events: none;
+}
+
+
+/* ── CHAT CONTAINER ─────────────────────────────────────────── */
+.chat-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+.chat-row {
+    display: flex;
+    flex-direction: column;
+    animation: slideUp var(--transition-smooth) both;
+}
+.chat-row.user { align-items: flex-end; }
+.chat-row.bot  { align-items: flex-start; }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CHAT BUBBLES ───────────────────────────────────────────── */
+.chat-bubble {
+    max-width: 80%;
+    padding: 18px 22px;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    word-break: break-word;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease;
+}
+.chat-bubble:hover {
+    transform: scale(1.005);
+}
+
+.chat-bubble.user {
+    background: var(--atlas-red-dark);
+    color: #FFFFFF;
+    border-radius: 20px 20px 4px 20px;
+    box-shadow: var(--shadow-red);
+    font-weight: 450;
+}
+
+.chat-bubble.bot {
+    background: #FFFFFF;
+    color: #1A1A1A;
+    border-radius: 20px 20px 20px 4px;
+    border: 1px solid var(--border-light);
+    font-weight: 400;
+}
+
+.bot-label, .user-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+.bot-label { color: var(--atlas-red); padding-left: 4px; }
+.user-label { color: var(--text-muted); padding-right: 4px; text-align: right; width: 100%;}
+
+/* ── CHAT INPUT ─────────────────────────────────────────────── */
+[data-testid="stChatInput"] {
+    background: var(--bg-white) !important;
+    border-top: 1px solid var(--border-light) !important;
+    padding: 24px 0 !important;
+    box-shadow: 0 -12px 40px rgba(0,0,0,0.02) !important;
+    z-index: 100;
+}
+
+[data-testid="stChatInput"] textarea {
+    background: var(--bg-offwhite) !important;
+    border: 1.5px solid var(--border-light) !important;
+    border-radius: 14px !important;
+    color: var(--text-main) !important;
+    font-size: 0.95rem !important;
+    padding: 14px 20px !important;
+    transition: all 0.25s ease !important;
+}
+[data-testid="stChatInput"] textarea:focus {
+    border-color: var(--atlas-red-dark) !important;
+    box-shadow: 0 0 0 4px rgba(171,35,40,0.08) !important;
+    background: #FFFFFF !important;
+}
+
+/* ── EMPTY STATE ────────────────────────────────────────────── */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1rem;
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.empty-headline {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    margin-top: 1.5rem;
+}
+
+.empty-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    max-width: 360px;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+}
+
+.chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 1.8rem;
+}
+
+.chip {
+    background: var(--atlas-red-soft);
+    border: 1px solid var(--atlas-red-border);
+    color: var(--atlas-red);
+    border-radius: 24px;
+    padding: 8px 18px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+}
+.chip:hover {
+    background: var(--atlas-red);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(204, 53, 36, 0.2);
+}
